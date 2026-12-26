@@ -1,0 +1,256 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Cole Wilson, AI projects</title>
+<meta name="description" content="Document search, sales call analysis and attack detection. Three AI systems that run on one PC, with screenshots and measured results.">
+<meta property="og:title" content="Cole Wilson, AI projects">
+<meta property="og:description" content="AI tools that answer, listen and keep watch, all on one PC.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://cwilson-111.github.io/">
+<meta property="og:image" content="https://cwilson-111.github.io/img/share.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%231a0f1f'/%3E%3Cpath d='M9 16h14' stroke='%236fd6d0' stroke-width='3'/%3E%3Ccircle cx='8' cy='16' r='4' fill='%238f7aa8'/%3E%3Ccircle cx='24' cy='16' r='4' fill='%236fd6d0'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="band top">
+  <strong>Cole Wilson</strong>
+  <a href="#atlas">Atlas AI</a>
+  <a href="#sales">Sales call analysis</a>
+  <a href="#sentinel">Sentinel AI</a>
+  <a href="#about">About me</a>
+  <a href="https://github.com/cwilson-111">GitHub</a>
+</header>
+<main>
+<section class="band hero">
+  <h1>AI tools that answer, listen and keep watch, all on one PC</h1>
+  <p class="lead">I’m Cole Wilson. These are three AI systems I’ve built and tested. Their models run on a single computer, so no company data has to go to an AI service.</p>
+  <div class="cards">
+    <a class="card" href="#atlas">
+      <img src="img/card-atlas.webp" width="1000" height="625" alt="Atlas answers a question about working from Spain and shows the handbook page it used.">
+      <h2>Atlas AI</h2>
+      <p>Ask your company’s documents a question and get an answer with its source, in about a second and a half.</p>
+    </a>
+    <a class="card" href="#sales">
+      <img src="img/card-sales.webp" width="1000" height="625" alt="A call scored 98 out of 100, with a written summary.">
+      <h2>Sales call analysis</h2>
+      <p>Drop in a recorded call. Get the transcript, a summary, the objections, the next steps and a score.</p>
+    </a>
+    <a class="card" href="#sentinel">
+      <img src="img/card-sentinel.webp" width="1000" height="625" alt="Sentinel explains that an account opened many shared folders between 3:39 and 4:37 at night.">
+      <h2>Sentinel AI</h2>
+      <p>Spots accounts that behave strangely in Windows logs, and says why in plain words.</p>
+    </a>
+  </div>
+</section>
+
+<section class="band raised" id="atlas">
+  <div class="intro">
+    <div>
+      <h2>Atlas AI</h2>
+      <p class="lead">Stop digging through folders. Ask a question, get a short answer, and open the exact passage it came from.</p>
+      <p>If the documents don’t cover it, Atlas is built to say so. And people only get answers from documents they’re allowed to read: that rule is part of the search itself, so the language model never sees anything else.</p>
+      <p class="note">Python, PyTorch, BGE-M3, Qdrant, llama.cpp, Qwen3.5 9B, FastAPI. The code is private for now.</p>
+    </div>
+    <figure><a href="img/atlas.webp"><img src="img/atlas.webp" width="1600" height="1024" loading="lazy" alt="Atlas answers a question about working from Spain for a month and shows the handbook page it used."></a>
+      <figcaption>A real answer with its source open. The company is made up.</figcaption></figure>
+  </div>
+  <div class="two shots">
+    <figure><a href="img/atlas-allowed.webp"><img src="img/atlas-allowed.webp" width="1428" height="900" loading="lazy" alt="Asked when the Tacoma warehouse opens, Atlas answers April 6, 2027 and shows the leadership notes."></a>
+      <figcaption>Maria is in the leadership group, so Atlas answers from the leadership notes.</figcaption></figure>
+    <figure><a href="img/atlas-refused.webp"><img src="img/atlas-refused.webp" width="1428" height="900" loading="lazy" alt="Asked the same question, Atlas says the documents don’t seem to answer that."></a>
+      <figcaption>Tom isn’t. The same question gets no answer, and nothing shows that the notes exist.</figcaption></figure>
+  </div>
+  <div class="two">
+    <div>
+      <h3>Right passage ranked first, 40 held-out questions</h3>
+      <div class="bar"><div><span>Search by meaning only</span><b>43%</b></div><u style="--v:43"></u></div>
+      <div class="bar now"><div><span>Meaning, keywords and reranking</span><b>75%</b></div><u style="--v:75"></u></div>
+      <div class="facts">
+        <div class="figure"><b>38/40</b><span>answers right when read by hand</span></div>
+        <div class="figure"><b>16/16</b><span>uncovered questions declined</span></div>
+        <div class="figure"><b>1.4 s</b><span>median time per answer</span></div>
+      </div>
+    </div>
+    <div>
+      <h3>How a question is answered</h3>
+      <ol class="steps">
+        <li>Look up what this person may read.</li>
+        <li>Search those passages by meaning and by keyword.</li>
+        <li>Reread the best 50 with a second model and keep ten.</li>
+        <li>Write an answer from those ten. If it cites none of them, show it as “not found”.</li>
+      </ol>
+    </div>
+    <div>
+      <h3>Tried and dropped</h3>
+      <ul class="plain">
+        <li>A second check of every draft stopped 3 misleading answers but blocked 16 good ones.</li>
+        <li>Rephrasing questions before searching lowered the top-five score from 92% to between 85% and 88%.</li>
+      </ul>
+    </div>
+    <div>
+      <h3>Known limits</h3>
+      <ul class="plain">
+        <li>When search misses the right page but finds similar ones, the answer can be confident and wrong.</li>
+        <li>An AI assistant wrote the test questions with the source in view and did the hand reading. Real questions are harder.</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section class="band" id="sales">
+  <div class="intro">
+    <div>
+      <h2>Sales call analysis</h2>
+      <p class="lead">Know what happened on every sales call without listening to it again: who said what, what held the customer back and what to do next.</p>
+      <p>It’s built to run in the background and write its results into HubSpot, though I’ve only tested that part without a live HubSpot account. With the default local model, recordings and transcripts stay on the PC, and each recording is deleted after transcription.</p>
+      <p class="note">Python, faster-whisper, sherpa-onnx, Ollama, Qwen2.5 14B, pydantic, SQLite, GitHub Actions. <a href="https://github.com/cwilson-111/AI-Sales-Analysis">Read the code</a></p>
+    </div>
+    <figure><a href="img/sales.webp"><img src="img/sales.webp" width="1600" height="968" loading="lazy" alt="The demo page for a call with a medical office: score 98 out of 100, a summary, a positive mood and interest of 90."></a>
+      <figcaption>The demo page with a made-up call. This one took 20 seconds to analyze.</figcaption></figure>
+  </div>
+  <div class="two shots">
+    <figure><a href="img/sales-objections.webp"><img src="img/sales-objections.webp" width="1240" height="895" loading="lazy" alt="Two objections, a crowded screen and a cheaper competitor, beside two next steps."></a>
+      <figcaption>Objections and next steps from a call with an undecided customer.</figcaption></figure>
+    <figure><a href="img/sales-transcript.webp"><img src="img/sales-transcript.webp" width="1240" height="895" loading="lazy" alt="A transcript with each line marked as rep or customer and its time."></a>
+      <figcaption>Who said what, and when. Click a time in your own recording to hear that moment.</figcaption></figure>
+  </div>
+  <div class="two">
+    <div>
+      <h3>Won calls ranked above lost ones, starting from audio</h3>
+      <div class="bar"><div><span>Old setup: 7B model, no speaker labels</span><b>0.72</b></div><u style="--v:72"></u></div>
+      <div class="bar now"><div><span>New setup: 14B model, speaker labels</span><b>0.83</b></div><u style="--v:83"></u></div>
+      <p class="note">AUC on 100 made-up calls read aloud by computer voices. Guessing gives 0.5 and a perfect ranking 1.0. The gain is 0.12 before rounding, with a 95% interval of 0.02 to 0.21.</p>
+    </div>
+    <div>
+      <h3>A score that jumped for no reason</h3>
+      <p>The same call scored 70, then 85. The model was nearly tied between two numbers, and tiny rounding differences on the graphics card decided which one won.</p>
+      <p>The score is now the average of every number the model was weighing. Over 200 calls scored twice, none moved by more than 1 point.</p>
+    </div>
+    <div>
+      <h3>How a call is analyzed</h3>
+      <ol class="steps">
+        <li>Download the recording and transcribe it.</li>
+        <li>Tell the two voices apart, then work out which is the rep.</li>
+        <li>Summarize, list objections and next steps, and score.</li>
+        <li>Write the results to the call and its deals, retrying if a step fails.</li>
+      </ol>
+    </div>
+    <div>
+      <h3>Known limits</h3>
+      <ul class="plain">
+        <li>The score isn’t a percentage chance of closing, and it hasn’t been checked against real deals.</li>
+        <li>It tells two voices apart, not three.</li>
+        <li>The smaller 7B model mixed up rep and customer in 36 of 100 calls. The 14B model did so in none, but needs a 12 GB card.</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section class="band raised" id="sentinel">
+  <div class="intro">
+    <div>
+      <h2>Sentinel AI</h2>
+      <p class="lead">A break-in often looks like an ordinary login. Sentinel learns what’s normal for each account and points out what isn’t, with the reasons.</p>
+      <p>It only watches and reports: it never blocks or changes anything. Real attack logs with a reliable answer key are hard to get, so I test on simulated companies. The detector is frozen first, and only then are new kinds of attack written for the test.</p>
+      <p class="note">Python, scikit-learn, NumPy, Isolation Forest, PCA, gradient boosting. The code is private for now.</p>
+    </div>
+    <figure><a href="img/sentinel.webp"><img src="img/sentinel.webp" width="1600" height="1024" loading="lazy" alt="A list of the most unusual accounts, each with a date, the reasons and a score."></a>
+      <figcaption>The most unusual accounts in 44,357 events from a made-up company.</figcaption></figure>
+  </div>
+  <div class="two shots">
+    <figure><a href="img/sentinel-case.webp"><img src="img/sentinel-case.webp" width="1600" height="1021" loading="lazy" alt="An account opened dozens of shared folders from 3:39 at night. The page gives a summary, a possible harmless reason and a question to ask."></a>
+      <figcaption>One case opened up: a simulated data theft at night, explained by a model on the PC.</figcaption></figure>
+    <figure><a href="img/sentinel-home.webp"><img src="img/sentinel-home.webp" width="1600" height="1004" loading="lazy" alt="A list of devices on a home network with the hours each was online. One unknown device is marked as new."></a>
+      <figcaption>It also shows who is on a home network and flags new devices. These devices are made up.</figcaption></figure>
+  </div>
+  <div class="two">
+    <div>
+      <h3>Attacks found that no detector had seen before</h3>
+      <div class="bar"><div><span>Fixed rules</span><b>10%</b></div><u style="--v:10"></u></div>
+      <div class="bar"><div><span>Simple statistics</span><b>20%</b></div><u style="--v:20"></u></div>
+      <div class="bar"><div><span>Isolation Forest</span><b>35%</b></div><u style="--v:35"></u></div>
+      <div class="bar"><div><span>PCA</span><b>31%</b></div><u style="--v:31"></u></div>
+      <div class="bar now"><div><span>Sentinel</span><b>43%</b></div><u style="--v:43"></u></div>
+      <div class="bar"><div><span>Classifier trained on labelled attacks</span><b>65%</b></div><u style="--v:65"></u></div>
+      <p class="note">100 companies, 3.6 million events, five new attack types, about 3 false alarms per company a week.</p>
+    </div>
+    <div>
+      <h3>Good scores on known attacks mean little</h3>
+      <p>Over six tests, the trained classifier always found at least 92% of the attacks it had been trained on, but only 50% to 72% of new ones.</p>
+      <p>Sentinel uses the detector that learns from each company’s own past instead, because the classifier has only ever seen simulated attacks.</p>
+      <h3>A log doesn’t say who has left</h3>
+      <p>Sentinel can compare the log with a staff list. That raised former employees’ accounts found from 12 to 75 of 78, even with missing names and wrong dates in the list.</p>
+    </div>
+    <div>
+      <h3>Each fix has a price</h3>
+      <p>Malware that only uses Windows’ own programs was the weak spot of the fifth test. Judging what started each program raised it from 6 to 53 of 100.</p>
+      <p>The number of alarms stayed the same, so other attacks lost some: slow password guessing fell from 67 to 55 of 100. Over all attacks it was about even, 63% before and 62% after.</p>
+    </div>
+    <div>
+      <h3>How a log is read</h3>
+      <ol class="steps">
+        <li>Turn each account’s day into 34 numbers.</li>
+        <li>Compare them with that account’s and the company’s earlier days.</li>
+        <li>Group nearby alerts on one account into a case.</li>
+        <li>Rank the cases and list the reasons.</li>
+      </ol>
+    </div>
+    <div>
+      <h3>Known limits</h3>
+      <ul class="plain">
+        <li>These are results on simulated companies, not real-world accuracy. The same author made the attacks and the detector.</li>
+        <li>It misses most borrowed sessions, most accounts that a stranger shares with their owner, and half of the malware that only uses Windows’ own programs.</li>
+      </ul>
+    </div>
+  </div>
+  <details>
+    <summary>See what one earlier change did to 11 attack types</summary>
+    <p class="note">Tested on 100 made-up companies it had never seen. It found far more slow thefts and got worse at five other attacks.</p>
+  <figure class="chart" aria-label="Attacks found per 100, before and after one change to Sentinel AI">
+    <p class="key"><span><i></i>Before</span><span class="up"><i></i>After, better</span><span class="down"><i></i>After, worse</span></p>
+    <h3>Found more often</h3>
+    <div class="row up"><span>Slow data theft</span><span class="track" style="--a:28;--b:85"><i></i><i></i></span><span>28 → 85</span></div>
+    <div class="row up"><span>Leaver copies everything</span><span class="track" style="--a:27;--b:64"><i></i><i></i></span><span>27 → 64</span></div>
+    <div class="row up"><span>Account used during holiday</span><span class="track" style="--a:4;--b:30"><i></i><i></i></span><span>4 → 30</span></div>
+    <div class="row up"><span>Colleague’s unlocked computer</span><span class="track" style="--a:33;--b:56"><i></i><i></i></span><span>33 → 56</span></div>
+    <div class="row up"><span>Service opens folders</span><span class="track" style="--a:77;--b:98"><i></i><i></i></span><span>77 → 98</span></div>
+    <div class="row up"><span>Former employee’s account</span><span class="track" style="--a:10;--b:19"><i></i><i></i></span><span>10 → 19</span></div>
+    <h3>Found less often</h3>
+    <div class="row down"><span>Never-used administrator</span><span class="track" style="--a:77;--b:57"><i></i><i></i></span><span>77 → 57</span></div>
+    <div class="row down"><span>Service password reused</span><span class="track" style="--a:77;--b:61"><i></i><i></i></span><span>77 → 61</span></div>
+    <div class="row down"><span>Hidden new account</span><span class="track" style="--a:63;--b:47"><i></i><i></i></span><span>63 → 47</span></div>
+    <div class="row down"><span>Backups deleted</span><span class="track" style="--a:77;--b:67"><i></i><i></i></span><span>77 → 67</span></div>
+    <div class="row down"><span>Borrowed session</span><span class="track" style="--a:21;--b:13"><i></i><i></i></span><span>21 → 13</span></div>
+    <figcaption>Attacks found out of 100, with the alarm limit set for 3 false alarms per company a week. Eleven of the 24 attack types tested.</figcaption>
+  </figure>
+  </details>
+</section>
+
+<section class="band" id="about">
+  <div class="intro">
+    <div>
+      <h2>About me</h2>
+      <p class="lead">I support and develop business software at AmeriQual, and I build AI systems.</p>
+      <p>My job covers Windows and Microsoft 365, internal web applications, SQL databases, Power BI reports and the links between systems. I add new features to applications, look for work that can be automated, and help bring AI tools into IT and the business.</p>
+      <p>Outside work I build AI systems like the three above, each with measured results and a list of what it gets wrong. I’m also studying for an MBA.</p>
+    </div>
+    <div>
+      <h3>Work</h3>
+      <p>AmeriQual, Evansville, Indiana<br><span class="note">IT desktop and application support analyst, since October 2026</span><br><span class="note">Information technology intern, from May 2025</span></p>
+      <h3>Education</h3>
+      <p>University of Southern Indiana<br><span class="note">MBA, in progress</span></p>
+      <p>Indiana University, Luddy School<br><span class="note">BS in computer science, specializing in artificial intelligence, minor in informatics, 2026</span></p>
+    </div>
+  </div>
+</section>
+</main>
+<footer class="band raised">
+  <h2>Get in touch</h2>
+  <p class="lead">Find me on <a href="https://www.linkedin.com/in/cole-wilson-1a3874251">LinkedIn</a> or <a href="https://github.com/cwilson-111">GitHub</a>.</p>
+  <p class="note">I built these projects together with Claude Code, an AI coding assistant. Every company, call and log shown is made up. Results are from December 2026.</p>
+</footer>
+</body>
+</html>
