@@ -60,6 +60,8 @@ ul.plain li{margin-bottom:8px}
 .facts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px;margin:32px 0 0}
 .figure b{display:block;font-size:clamp(38px,5vw,60px)}
 .figure span{color:var(--soft);font-size:15px;display:block}
+#more .figure h3{margin-bottom:14px}
+#more .figure p{margin:16px 0 0}
 @media(max-width:860px){.cards,.two,.intro{grid-template-columns:minmax(0,1fr)}}
 @media(max-width:560px){.top strong{width:100%}.row{grid-template-columns:minmax(0,1fr) auto;gap:2px 12px}.row .track{grid-column:1/-1;grid-row:2}.facts{grid-template-columns:minmax(0,1fr)}}
 @media print{:root{color-scheme:light;--bg:#fff;--raised:#fff;--ink:#111;--soft:#444;--line:#bbb;--up:#0b7a74;--down:#b3263e}.figure,.row,figure{break-inside:avoid}}
