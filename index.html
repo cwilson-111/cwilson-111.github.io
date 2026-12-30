@@ -4,9 +4,9 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Cole Wilson, AI projects</title>
-<meta name="description" content="Document search, sales call analysis and attack detection. Three AI systems that run on one PC, with screenshots and measured results.">
+<meta name="description" content="Document search, sales call analysis, attack detection and defect detection. Four AI systems that run on one PC, with screenshots and measured results.">
 <meta property="og:title" content="Cole Wilson, AI projects">
-<meta property="og:description" content="AI tools that answer, listen and keep watch, all on one PC.">
+<meta property="og:description" content="AI tools that answer, listen, look and keep watch, all on one PC.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://cwilson-111.github.io/">
 <meta property="og:image" content="https://cwilson-111.github.io/img/share.png">
@@ -20,19 +20,20 @@
   <a href="#atlas">Atlas AI</a>
   <a href="#sales">Sales call analysis</a>
   <a href="#sentinel">Sentinel AI</a>
+  <a href="#vision">VisionIQ</a>
   <a href="#more">More projects</a>
   <a href="#about">About me</a>
   <a href="https://github.com/cwilson-111">GitHub</a>
 </header>
 <main>
 <section class="band hero">
-  <h1>AI tools that answer, listen and keep watch, all on one PC</h1>
-  <p class="lead">I’m Cole Wilson. These are three AI systems I’ve built and tested. Their models run on a single computer, so no company data has to go to an AI service.</p>
-  <div class="cards">
+  <h1>AI tools that answer, listen, look and keep watch, all on one PC</h1>
+  <p class="lead">I’m Cole Wilson. These are four AI systems I’ve built and tested. Their models run on a single computer, so no company data has to go to an AI service.</p>
+  <div class="cards four">
     <a class="card" href="#atlas">
       <img src="img/card-atlas.webp" width="1000" height="625" alt="Atlas answers a question about working from Spain and shows the handbook page it used.">
       <h2>Atlas AI</h2>
-      <p>Ask your company’s documents a question and get an answer with its source, in about a second and a half.</p>
+      <p>Ask your company’s documents a question and get an answer with its source, in about two seconds.</p>
     </a>
     <a class="card" href="#sales">
       <img src="img/card-sales.webp" width="1000" height="625" alt="A call scored 98 out of 100, with a written summary.">
@@ -43,6 +44,11 @@
       <img src="img/card-sentinel.webp" width="1000" height="625" alt="Sentinel explains that an account opened many shared folders between 3:39 and 4:37 at night.">
       <h2>Sentinel AI</h2>
       <p>Spots accounts that behave strangely in Windows logs, and says why in plain words.</p>
+    </a>
+    <a class="card" href="#vision">
+      <img src="img/card-vision.webp" width="1000" height="625" alt="Two circuit boards with a broken and a bent pin marked in red.">
+      <h2>VisionIQ</h2>
+      <p>Learns from photos of good products, then marks what looks wrong on new ones.</p>
     </a>
   </div>
 </section>
@@ -72,7 +78,7 @@
       <div class="facts">
         <div class="figure"><b>38/40</b><span>answers right when read by hand</span></div>
         <div class="figure"><b>16/16</b><span>uncovered questions declined</span></div>
-        <div class="figure"><b>1.4 s</b><span>median time per answer</span></div>
+        <div class="figure"><b>1.4 s</b><span>median time per answer, before the check</span></div>
       </div>
     </div>
     <div>
@@ -82,12 +88,20 @@
         <li>Search those passages by meaning and by keyword.</li>
         <li>Reread the best 50 with a second model and keep ten.</li>
         <li>Write an answer from those ten. If it cites none of them, show it as “not found”.</li>
+        <li>Compare each sentence with the passage it cites, and underline any that isn’t backed up.</li>
       </ol>
+    </div>
+    <div>
+      <h3>Wrong sentences caught, 60 altered on purpose</h3>
+      <div class="bar"><div><span>Comparing words</span><b>21</b></div><u style="--v:35"></u></div>
+      <div class="bar"><div><span>The model that ranks passages</span><b>25</b></div><u style="--v:41.7"></u></div>
+      <div class="bar now"><div><span>Atlas checking its own answer</span><b>60</b></div><u style="--v:100"></u></div>
+      <p class="note">It also flagged 3 of 109 good sentences, and adds about half a second. The altered sentences were clearly wrong; real mistakes are often subtler.</p>
     </div>
     <div>
       <h3>Tried and dropped</h3>
       <ul class="plain">
-        <li>A second check of every draft stopped 3 misleading answers but blocked 16 good ones.</li>
+        <li>Blocking whole answers after a second check stopped 3 misleading ones but also 16 good ones.</li>
         <li>Rephrasing questions before searching lowered the top-five score from 92% to between 85% and 88%.</li>
       </ul>
     </div>
@@ -95,7 +109,7 @@
       <h3>Known limits</h3>
       <ul class="plain">
         <li>When search misses the right page but finds similar ones, the answer can be confident and wrong.</li>
-        <li>An AI assistant wrote the test questions with the source in view and did the hand reading. Real questions are harder.</li>
+        <li>An AI assistant wrote the test questions and altered sentences with the source in view, and did the hand reading. Real questions are harder.</li>
       </ul>
     </div>
   </div>
@@ -117,6 +131,18 @@
       <figcaption>Objections and next steps from a call with an undecided customer.</figcaption></figure>
     <figure><a href="img/sales-transcript.webp"><img src="img/sales-transcript.webp" width="1240" height="895" loading="lazy" alt="A transcript with each line marked as rep or customer and its time."></a>
       <figcaption>Who said what, and when. Click a time in your own recording to hear that moment.</figcaption></figure>
+  </div>
+  <div class="two shots">
+    <figure><a href="img/sales-trends.webp"><img src="img/sales-trends.webp" width="1240" height="895" loading="lazy" alt="Six small charts showing how often price, timing, approval, setup effort, trust and fit came up each week."></a>
+      <figcaption>Objections over 72 public made-up calls. Reps and dates were assigned at random.</figcaption></figure>
+    <div>
+      <h3>From one call to the whole team</h3>
+      <p>The trends page shows which objections come up most, by week and by rep, with the customer’s own words.</p>
+      <p>Each call also gets up to three coaching tips. A tip has to point to a line the rep said, and it’s dropped if it mentions a number, an offer or an acronym that isn’t in the call.</p>
+      <h3>Can a small model do it without a graphics card?</h3>
+      <p>I trained one to spot objections. On made-up calls it nearly matched the 14B model, 0.87 against 0.89. On real, unscripted speech it fell to 0.34 against 0.54, so the 14B model stays.</p>
+      <p class="note">F1 scores, where 1.0 is perfect: 442 made-up lines and 111 real ones, labelled by an AI assistant.</p>
+    </div>
   </div>
   <div class="two">
     <div>
@@ -170,30 +196,30 @@
   <div class="two">
     <div>
       <h3>Attacks found that no detector had seen before</h3>
-      <div class="bar"><div><span>Fixed rules</span><b>10%</b></div><u style="--v:10"></u></div>
-      <div class="bar"><div><span>Simple statistics</span><b>20%</b></div><u style="--v:20"></u></div>
-      <div class="bar"><div><span>Isolation Forest</span><b>35%</b></div><u style="--v:35"></u></div>
-      <div class="bar"><div><span>PCA</span><b>31%</b></div><u style="--v:31"></u></div>
-      <div class="bar now"><div><span>Sentinel</span><b>43%</b></div><u style="--v:43"></u></div>
-      <div class="bar"><div><span>Classifier trained on labelled attacks</span><b>65%</b></div><u style="--v:65"></u></div>
-      <p class="note">100 companies, 3.6 million events, five new attack types, about 3 false alarms per company a week.</p>
+      <div class="bar"><div><span>Fixed rules</span><b>3%</b></div><u style="--v:3"></u></div>
+      <div class="bar"><div><span>PCA</span><b>27%</b></div><u style="--v:27"></u></div>
+      <div class="bar"><div><span>Simple statistics</span><b>39%</b></div><u style="--v:39"></u></div>
+      <div class="bar"><div><span>Isolation Forest</span><b>57%</b></div><u style="--v:57"></u></div>
+      <div class="bar now"><div><span>Sentinel</span><b>66%</b></div><u style="--v:66"></u></div>
+      <div class="bar"><div><span>Classifier trained on labelled attacks</span><b>84%</b></div><u style="--v:84"></u></div>
+      <p class="note">100 companies, 3.7 million events, five new attack types, about 3 false alarms per company a week. Of the attacks it was developed on, Sentinel found 56%.</p>
     </div>
     <div>
       <h3>Good scores on known attacks mean little</h3>
-      <p>Over six tests, the trained classifier always found at least 92% of the attacks it had been trained on, but only 50% to 72% of new ones.</p>
+      <p>Over seven tests, the trained classifier always found at least 88% of the attacks it had been trained on, but anywhere from 50% to 84% of new ones.</p>
       <p>Sentinel uses the detector that learns from each company’s own past instead, because the classifier has only ever seen simulated attacks.</p>
       <h3>A log doesn’t say who has left</h3>
-      <p>Sentinel can compare the log with a staff list. That raised former employees’ accounts found from 12 to 75 of 78, even with missing names and wrong dates in the list.</p>
+      <p>Sentinel can compare the log with a staff list. That raised former employees’ accounts found from 3 to 69 of 73, even with missing names and wrong dates in the list.</p>
     </div>
     <div>
       <h3>Each fix has a price</h3>
-      <p>Malware that only uses Windows’ own programs was the weak spot of the fifth test. Judging what started each program raised it from 6 to 53 of 100.</p>
-      <p>The number of alarms stayed the same, so other attacks lost some: slow password guessing fell from 67 to 55 of 100. Over all attacks it was about even, 63% before and 62% after.</p>
+      <p>Sentinel now also learns the usual order of each account’s steps and says which one was odd, and when. That raised new kinds of attack found from 61% to 66%, and a service’s password used on other servers from 54 to 77 of 100.</p>
+      <p>The number of alarms stayed the same, so other attacks lost some: copying your own folders at home in the evening fell from 60 to 47 of 100. Over all attacks it was nearly even, 56% before and 57% after.</p>
     </div>
     <div>
       <h3>How a log is read</h3>
       <ol class="steps">
-        <li>Turn each account’s day into 34 numbers.</li>
+        <li>Turn each account’s day into 35 numbers.</li>
         <li>Compare them with that account’s and the company’s earlier days.</li>
         <li>Group nearby alerts on one account into a case.</li>
         <li>Rank the cases and list the reasons.</li>
@@ -203,7 +229,8 @@
       <h3>Known limits</h3>
       <ul class="plain">
         <li>These are results on simulated companies, not real-world accuracy. The same author made the attacks and the detector.</li>
-        <li>It misses most borrowed sessions, most accounts that a stranger shares with their owner, and half of the malware that only uses Windows’ own programs.</li>
+        <li>When the made-up staff began to change desks and work from home, attacks found fell from 65% to 55%. Real companies are messier still.</li>
+        <li>It misses most borrowed sessions and nearly all accounts that a stranger shares with their owner.</li>
       </ul>
     </div>
   </div>
@@ -230,9 +257,60 @@
   </details>
 </section>
 
-<section class="band" id="more">
+<section class="band" id="vision">
+  <div class="intro">
+    <div>
+      <h2>VisionIQ</h2>
+      <p class="lead">Show it about 100 photos of good products. It marks what looks different on the next one, so nobody has to collect and label defects first.</p>
+      <p>Learning a product from 100 photos takes under a minute, because nothing is trained. The photos stay on the PC. It says “look at this” and leaves the decision to a person.</p>
+      <p class="note">Python, PyTorch, DINOv2. The code is private for now.</p>
+    </div>
+    <figure><a href="img/vision.webp"><img src="img/vision.webp" width="1600" height="1033" loading="lazy" alt="The VisionIQ page after learning from 100 photos. Three circuit boards are marked with Look at this."></a>
+      <figcaption>It learned from 100 good circuit boards, then marked the damaged pins in red.</figcaption></figure>
+  </div>
+  <div class="two shots wide">
+    <figure><a href="img/vision-six.webp"><img src="img/vision-six.webp" width="1600" height="812" loading="lazy" alt="Six defective products. Circuit board, capsules, scattered macaroni and cashew were caught. Candles and macaroni in rows were missed."></a>
+      <figcaption>One defective photo picked at random from each of the six test products: four caught, two missed.</figcaption></figure>
+  </div>
+  <div class="two">
+    <div>
+      <h3>Defects caught on six products kept for testing</h3>
+      <div class="bar"><div><span>Comparing with the average good photo</span><b>17%</b></div><u style="--v:17"></u></div>
+      <div class="bar"><div><span>Comparing whole photos</span><b>43%</b></div><u style="--v:43"></u></div>
+      <div class="bar now"><div><span>VisionIQ, comparing small patches</span><b>83%</b></div><u style="--v:83"></u></div>
+      <p class="note">600 photos with a defect. VisionIQ learned from 100 good photos of each product and wrongly flagged 6% of good ones. The two simpler ways learned from 300 or more.</p>
+    </div>
+    <div>
+      <h3>How many good photos does it need?</h3>
+      <div class="bar"><div><span>10 photos</span><b>67%</b></div><u style="--v:67"></u></div>
+      <div class="bar"><div><span>50 photos</span><b>82%</b></div><u style="--v:82"></u></div>
+      <div class="bar now"><div><span>100 photos</span><b>91%</b></div><u style="--v:91"></u></div>
+      <div class="bar"><div><span>All, 400 to 804 photos</span><b>92%</b></div><u style="--v:92"></u></div>
+      <p class="note">Defects caught on the six products used to choose the settings, so these are a little higher.</p>
+    </div>
+    <div>
+      <h3>How a photo is checked</h3>
+      <ol class="steps">
+        <li>Split it into 2,304 patches and describe each with DINOv2, a ready-made vision model.</li>
+        <li>Find the most similar patch in any good photo.</li>
+        <li>If even one patch is too unlike all of them, mark it.</li>
+      </ol>
+    </div>
+    <div>
+      <h3>Known limits</h3>
+      <ul class="plain">
+        <li>These are public photos from a fixed setup, not a real production line. The camera, spot and light have to stay the same.</li>
+        <li>On the hardest product it caught 73%.</li>
+        <li>The test products were scored twice, once for an early version and once for this one.</li>
+      </ul>
+    </div>
+  </div>
+  <p class="note credit">Product photos: <a href="https://github.com/amazon-science/spot-diff">VisA</a>, Zou et al., ECCV 2022, <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>. The red marks are added by VisionIQ, and some photos are cropped.</p>
+</section>
+
+<section class="band raised" id="more">
   <h2>More projects</h2>
-  <p class="lead">The code for all three is public.</p>
+  <p class="lead">The code for these three is public.</p>
   <div class="cards">
     <div class="figure">
       <h3>Jarvis, a voice assistant</h3>
@@ -255,7 +333,7 @@
   </div>
 </section>
 
-<section class="band raised" id="about">
+<section class="band" id="about">
   <div class="intro">
     <div>
       <h2>About me</h2>
@@ -273,10 +351,10 @@
   </div>
 </section>
 </main>
-<footer class="band">
+<footer class="band raised">
   <h2>Get in touch</h2>
   <p class="lead">Find me on <a href="https://www.linkedin.com/in/cole-wilson-1a3874251">LinkedIn</a> or <a href="https://github.com/cwilson-111">GitHub</a>.</p>
-  <p class="note">I built Atlas AI, the sales call analysis and Sentinel AI together with Claude Code, an AI coding assistant. Every company, call and log in their screenshots is made up, and their results are from December 2026.</p>
+  <p class="note">I built Atlas AI, the sales call analysis, Sentinel AI and VisionIQ together with Claude Code, an AI coding assistant. Every company, call and log in the screenshots is made up, and their results are from December 2026.</p>
 </footer>
 </body>
 </html>
